@@ -1,0 +1,248 @@
+/* ============================================
+   MoodMap – CSS Variables & Global Styles
+   Color Palettes from uploaded references
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
+
+:root {
+  /* === Sage Green Palette (Palette 1) === */
+  --sage-50:  #E7F5DC;
+  --sage-100: #CFE1B9;
+  --sage-200: #B6C99B;
+  --sage-300: #98A77C;
+  --sage-400: #88976C;
+  --sage-500: #728156;
+
+  /* === Deep Forest Palette (Palette 2) === */
+  --forest-900: #051F20;
+  --forest-800: #0B2B26;
+  --forest-700: #163832;
+  --forest-600: #235347;
+  --forest-200: #8EB69B;
+  --forest-50:  #DAF1DE;
+
+  /* === Semantic Colors === */
+  --color-bg:           #F4FAF0;
+  --color-bg-alt:       #EBF5E4;
+  --color-surface:      #FFFFFF;
+  --color-surface-2:    #F0F7EC;
+  --color-border:       rgba(114, 129, 86, 0.18);
+  --color-border-dark:  rgba(35, 83, 71, 0.25);
+
+  --color-primary:      var(--forest-600);
+  --color-primary-light: var(--forest-200);
+  --color-primary-dark: var(--forest-800);
+  --color-accent:       var(--sage-300);
+  --color-accent-light: var(--sage-50);
+
+  --color-text:         var(--forest-800);
+  --color-text-muted:   var(--sage-400);
+  --color-text-light:   var(--sage-200);
+  --color-text-on-dark: #DAF1DE;
+
+  /* === Mood Colors === */
+  --mood-happy:   #A8D5A2;
+  --mood-calm:    #8EB69B;
+  --mood-anxious: #F0C987;
+  --mood-burnout: #C9A89A;
+
+  /* === Stress Meter === */
+  --stress-low:  #6BAF92;
+  --stress-mid:  #E8B84B;
+  --stress-high: #D4735A;
+
+  /* === Typography === */
+  --font-display: 'DM Serif Display', serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-accent:  'Playfair Display', serif;
+
+  /* === Spacing === */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+  --space-2xl: 64px;
+
+  /* === Radii === */
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --radius-xl:   40px;
+  --radius-pill: 999px;
+
+  /* === Shadows === */
+  --shadow-sm:  0 2px 8px rgba(5, 31, 32, 0.06);
+  --shadow-md:  0 4px 24px rgba(5, 31, 32, 0.10);
+  --shadow-lg:  0 12px 48px rgba(5, 31, 32, 0.14);
+  --shadow-glow: 0 0 32px rgba(142, 182, 155, 0.35);
+
+  /* === Transitions === */
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow:   0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================
+   GLOBAL RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover { color: var(--color-primary-dark); }
+
+img { max-width: 100%; display: block; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+  outline: none;
+}
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; }
+h4, h5, h6 { font-family: var(--font-body); font-weight: 600; }
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-alt); }
+::-webkit-scrollbar-thumb {
+  background: var(--sage-300);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--forest-600); }
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.text-muted   { color: var(--color-text-muted); }
+.text-primary { color: var(--color-primary); }
+.text-accent  { color: var(--color-accent); }
+
+.bg-surface   { background: var(--color-surface); }
+.bg-primary   { background: var(--color-primary); }
+
+.hidden       { display: none !important; }
+.fade-in      { animation: fadeIn 0.4s ease forwards; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ============================================
+   TOAST NOTIFICATIONS
+   ============================================ */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: var(--forest-700);
+  color: var(--color-text-on-dark);
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.3s ease, fadeOut 0.4s ease 2.8s forwards;
+  max-width: 320px;
+}
+
+.toast.success { background: var(--forest-600); }
+.toast.error   { background: #8B4A42; }
+.toast.info    { background: var(--sage-400); color: white; }
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+/* ============================================
+   MODAL BASE
+   ============================================ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(5, 31, 32, 0.55);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  max-width: 520px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.95) translateY(20px);
+  transition: all var(--transition-slow);
+}
+
+.modal-overlay.active .modal-box {
+  transform: scale(1) translateY(0);
+}
